@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BadmintonApp.Views.BookingPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:BadmintonApp.ViewModels"
+    xmlns:models="clr-namespace:BadmintonApp.Models"
+    xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+    x:DataType="vm:BookingViewModel"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="20" Spacing="20">
+
+                <!-- Header -->
+                <Grid ColumnDefinitions="Auto,*">
+                    <Frame Grid.Column="0"
+                           WidthRequest="40" HeightRequest="40"
+                           CornerRadius="20" Padding="0"
+                           BackgroundColor="{StaticResource PrimaryColor}"
+                           BorderColor="Transparent">
+                        <Label Text="←" FontSize="18" FontAttributes="Bold"
+                               TextColor="{StaticResource TextOnPrimary}"
+                               HorizontalOptions="Center" VerticalOptions="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding GoBackCommand}"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Frame>
+                    <Label Grid.Column="1"
+                           Text="BOOK A SLOT"
+                           Style="{StaticResource SectionTitleStyle}"
+                           TextColor="{StaticResource PrimaryColor}"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                </Grid>
+
+                <!-- Court Info Card -->
+                <Frame Style="{StaticResource SurfaceCardStyle}">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Frame Grid.Column="0"
+                               WidthRequest="70" HeightRequest="70"
+                               CornerRadius="12" Padding="0"
+                               BackgroundColor="#0A1A0A"
+                               BorderColor="Transparent">
+                            <Label Text="🏸" FontSize="28" Opacity="0.5"
+                                   HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Frame>
+                        <VerticalStackLayout Grid.Column="1" Margin="12,0,0,0"
+                                             VerticalOptions="Center" Spacing="4">
+                            <Label Text="{Binding Court.Name}"
+                                   TextColor="White" FontSize="16" FontAttributes="Bold"/>
+                            <Label Text="{Binding Court.Address}"
+                                   TextColor="{StaticResource TextSecondary}" FontSize="13"/>
+                            <Label Text="{Binding Court.PricePerHour, StringFormat='${0} / hour'}"
+                                   TextColor="{StaticResource PrimaryColor}"
+                                   FontSize="14" FontAttributes="Bold"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Frame>
+
+                <!-- Date Picker -->
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="SELECT DATE" Style="{StaticResource SectionTitleStyle}"/>
+                    <Frame Style="{StaticResource SurfaceCardStyle}" Padding="14">
+                        <DatePicker Date="{Binding SelectedDate}"
+                                    MinimumDate="{x:Static sys:DateTime.Today}"
+                                    TextColor="White"
+                                    BackgroundColor="Transparent"
+                                    Format="ddd, MMM dd yyyy"/>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Time Slots -->
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="SELECT SLOT"
+                               Style="{StaticResource SectionTitleStyle}"/>
+                        <HorizontalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                            <Ellipse Fill="{StaticResource SuccessGreen}"
+                                     WidthRequest="8" HeightRequest="8" VerticalOptions="Center"/>
+                            <Label Text="Live" TextColor="{StaticResource PrimaryColor}"
+                                   FontSize="11" FontAttributes="Bold"/>
+                        </HorizontalStackLayout>
+                    </Grid>
+
+                    <FlexLayout Wrap="Wrap" Direction="Row" JustifyContent="Start">
+                        <BindableLayout.ItemsSource>
+                            <Binding Path="TimeSlots"/>
+                        </BindableLayout.ItemsSource>
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:TimeSlot">
+                                <Frame Margin="0,0,8,8"
+                                       WidthRequest="78" HeightRequest="44"
+                                       CornerRadius="10" Padding="0"
+                                       BorderColor="{Binding IsSelected, Converter={StaticResource BoolToSlotBorder}}"
+                                       BackgroundColor="{Binding IsSelected, Converter={StaticResource BoolToSlotBg}}">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BookingViewModel}}, Path=SelectSlotCommand}"
+                                            CommandParameter="{Binding .}"/>
+                                    </Frame.GestureRecognizers>
+                                    <Label Text="{Binding Time}"
+                                           FontSize="13" FontAttributes="Bold"
+                                           HorizontalOptions="Center" VerticalOptions="Center"
+                                           TextColor="{Binding IsSelected, Converter={StaticResource BoolToSlotTextColor}}"/>
+                                </Frame>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                </VerticalStackLayout>
+
+                <!-- Notes -->
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="NOTES (OPTIONAL)" Style="{StaticResource SectionTitleStyle}"/>
+                    <Frame Style="{StaticResource SurfaceCardStyle}" Padding="14,10">
+                        <Editor Text="{Binding Notes}"
+                                Placeholder="Any special requests..."
+                                PlaceholderColor="{StaticResource TextMuted}"
+                                TextColor="White"
+                                BackgroundColor="Transparent"
+                                HeightRequest="80"/>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <BoxView HeightRequest="80" Color="Transparent"/>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Bottom Bar -->
+        <Grid Grid.Row="1" Padding="20,12,20,36"
+              ColumnDefinitions="*,Auto"
+              BackgroundColor="{StaticResource CardBackground}">
+            <BoxView Grid.ColumnSpan="2" HeightRequest="1"
+                     Color="{StaticResource DividerColor}" VerticalOptions="Start"/>
+            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                <Label Text="TOTAL (1 SLOT)" Style="{StaticResource SectionTitleStyle}"/>
+                <Label Text="{Binding TotalDisplay}"
+                       TextColor="White" FontSize="22" FontAttributes="Bold"/>
+            </VerticalStackLayout>
+            <Button Grid.Column="1"
+                    Text="ADD TO CART 🛒"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    WidthRequest="180"
+                    Command="{Binding AddToCartCommand}"/>
+        </Grid>
+    </Grid>
+</ContentPage>

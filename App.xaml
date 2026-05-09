@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:BadmintonApp.Converters"
+             x:Class="BadmintonApp.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Value Converters -->
+            <converters:BoolToFavIconConverter x:Key="BoolToFavIcon"/>
+            <converters:BoolToSlotBorderConverter x:Key="BoolToSlotBorder"/>
+            <converters:BoolToSlotBgConverter x:Key="BoolToSlotBg"/>
+            <converters:BoolToSlotTextColorConverter x:Key="BoolToSlotTextColor"/>
+            <converters:AvailableToTextColorConverter x:Key="AvailableToTextColor"/>
+            <converters:StatusToColorConverter x:Key="StatusToColor"/>
+            <converters:StatusToStringConverter x:Key="StatusToString"/>
+            <converters:BoolToRadioColorConverter x:Key="BoolToRadioColor"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

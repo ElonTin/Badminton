@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BadmintonApp.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:BadmintonApp.ViewModels"
+    xmlns:models="clr-namespace:BadmintonApp.Models"
+    x:DataType="vm:HomeViewModel"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+
+            <!-- ===== HEADER ===== -->
+            <Grid Padding="20,52,20,16" ColumnDefinitions="Auto,*,Auto">
+                <!-- Avatar -->
+                <Frame Grid.Column="0"
+                       WidthRequest="44" HeightRequest="44"
+                       CornerRadius="22" Padding="0"
+                       BorderColor="{StaticResource PrimaryColor}"
+                       BackgroundColor="{StaticResource SurfaceColor}">
+                    <Label Text="A" FontSize="18" FontAttributes="Bold"
+                           TextColor="{StaticResource PrimaryColor}"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                </Frame>
+
+                <!-- App Name -->
+                <Label Grid.Column="1"
+                       Text="SMASH_PRO"
+                       Style="{StaticResource AppNameStyle}"
+                       HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                <!-- Bell Icon -->
+                <Frame Grid.Column="2"
+                       WidthRequest="44" HeightRequest="44"
+                       CornerRadius="22" Padding="0"
+                       BorderColor="{StaticResource DividerColor}"
+                       BackgroundColor="{StaticResource SurfaceColor}">
+                    <Label Text="🔔" FontSize="18"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                </Frame>
+            </Grid>
+
+            <!-- ===== WELCOME TEXT ===== -->
+            <VerticalStackLayout Padding="20,0,20,24" Spacing="4">
+                <Label Text="Welcome back, Alex." Style="{StaticResource HeadingStyle}"/>
+                <Label Text="Ready to dominate the court today?"
+                       Style="{StaticResource BodyStyle}"/>
+            </VerticalStackLayout>
+
+            <!-- ===== SEARCH BAR ===== -->
+            <Grid Padding="20,0,20,28" ColumnDefinitions="*,Auto">
+                <Frame Grid.Column="0"
+                       BackgroundColor="{StaticResource SurfaceColor}"
+                       BorderColor="{StaticResource DividerColor}"
+                       CornerRadius="14" Padding="14,0" HeightRequest="52">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Label Grid.Column="0" Text="🔍" FontSize="16"
+                               VerticalOptions="Center" Margin="0,0,8,0"
+                               TextColor="{StaticResource TextMuted}"/>
+                        <Entry Grid.Column="1"
+                               Style="{StaticResource DarkEntryStyle}"
+                               Placeholder="Search courts, clubs, players..."
+                               Text="{Binding SearchQuery}"
+                               ReturnCommand="{Binding SearchCommand}"
+                               ReturnType="Search"/>
+                    </Grid>
+                </Frame>
+                <Frame Grid.Column="1" Margin="10,0,0,0"
+                       WidthRequest="52" HeightRequest="52"
+                       CornerRadius="14" Padding="0"
+                       BackgroundColor="{StaticResource SurfaceColor}"
+                       BorderColor="{StaticResource DividerColor}">
+                    <Label Text="⚙️" FontSize="20"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                </Frame>
+            </Grid>
+
+            <!-- ===== FEATURED ARENAS ===== -->
+            <Grid Padding="20,0,20,12" ColumnDefinitions="*,Auto">
+                <Label Grid.Column="0"
+                       Text="FEATURED ARENAS"
+                       Style="{StaticResource SectionTitleStyle}"
+                       TextColor="{StaticResource PrimaryColor}"/>
+                <Label Grid.Column="1"
+                       Text="→"
+                       TextColor="{StaticResource PrimaryColor}"
+                       FontSize="16" FontAttributes="Bold">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToCourtListCommand}"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </Grid>
+
+            <!-- Featured Courts Horizontal Scroll -->
+            <CollectionView
+                ItemsSource="{Binding FeaturedCourts}"
+                HeightRequest="220"
+                ItemsLayout="HorizontalList">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Court">
+                        <Frame Style="{StaticResource CardStyle}"
+                               WidthRequest="260" Margin="16,0,0,0">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, Path=NavigateToCourtDetailCommand}"
+                                    CommandParameter="{Binding .}"/>
+                            </Frame.GestureRecognizers>
+                            <Grid>
+                                <!-- Background Image Placeholder -->
+                                <BoxView BackgroundColor="#0A1A0A" CornerRadius="16"/>
+                                <Label Text="🏸" FontSize="48"
+                                       HorizontalOptions="Center" VerticalOptions="Center"
+                                       Opacity="0.3"/>
+
+                                <!-- Overlay gradient simulation -->
+                                <BoxView BackgroundColor="{StaticResource OverlayMedium}"
+                                         CornerRadius="16"/>
+
+                                <!-- LIVE badge -->
+                                <Frame IsVisible="{Binding IsLive}"
+                                       BackgroundColor="#33FF0000"
+                                       BorderColor="#FF3B30"
+                                       CornerRadius="10" Padding="8,4"
+                                       HorizontalOptions="End" VerticalOptions="Start"
+                                       Margin="10">
+                                    <Label Text="● LIVE" TextColor="#FF3B30"
+                                           FontSize="10" FontAttributes="Bold"/>
+                                </Frame>
+
+                                <!-- Court info bottom -->
+                                <VerticalStackLayout VerticalOptions="End" Padding="14,14">
+                                    <Label Text="{Binding Name}"
+                                           TextColor="White"
+                                           FontSize="20" FontAttributes="Bold"/>
+                                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,8,0,0">
+                                        <Label Grid.Column="0" Text="📍"
+                                               TextColor="{StaticResource TextSecondary}"
+                                               FontSize="12"/>
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Distance, StringFormat='{0} km'}"
+                                               TextColor="{StaticResource TextSecondary}"
+                                               FontSize="12" Margin="4,0,0,0"/>
+                                        <Frame Grid.Column="2"
+                                               BackgroundColor="{StaticResource PrimaryColor}"
+                                               BorderColor="Transparent"
+                                               CornerRadius="14" Padding="8">
+                                            <Label Text="⚡" FontSize="14"
+                                                   TextColor="{StaticResource TextOnPrimary}"/>
+                                        </Frame>
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- ===== NEARBY COURTS ===== -->
+            <Label Text="NEARBY COURTS"
+                   Style="{StaticResource SectionTitleStyle}"
+                   Padding="20,28,20,12"/>
+
+            <!-- Nearby List -->
+            <CollectionView ItemsSource="{Binding NearbyCourts}" Margin="0,0,0,16">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Court">
+                        <Frame Style="{StaticResource CardStyle}"
+                               Margin="20,0,20,10" Padding="14">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, Path=NavigateToCourtDetailCommand}"
+                                    CommandParameter="{Binding .}"/>
+                            </Frame.GestureRecognizers>
+                            <Grid ColumnDefinitions="76,*,Auto" ColumnSpacing="12">
+                                <!-- Thumbnail -->
+                                <Frame Grid.Column="0"
+                                       WidthRequest="76" HeightRequest="76"
+                                       CornerRadius="12" Padding="0"
+                                       BorderColor="Transparent"
+                                       BackgroundColor="#0A1A0A">
+                                    <Label Text="🏸" FontSize="28"
+                                           HorizontalOptions="Center" VerticalOptions="Center"
+                                           Opacity="0.5"/>
+                                </Frame>
+
+                                <!-- Info -->
+                                <VerticalStackLayout Grid.Column="1"
+                                                     VerticalOptions="Center" Spacing="4">
+                                    <Label Text="{Binding Name}"
+                                           TextColor="White"
+                                           FontSize="16" FontAttributes="Bold"/>
+                                    <HorizontalStackLayout Spacing="4">
+                                        <Label Text="★"
+                                               TextColor="{StaticResource PrimaryColor}"
+                                               FontSize="13"/>
+                                        <Label Text="{Binding Rating}"
+                                               TextColor="{StaticResource TextSecondary}"
+                                               FontSize="13"/>
+                                        <Label Text="•"
+                                               TextColor="{StaticResource TextMuted}"
+                                               FontSize="13"/>
+                                        <Label Text="{Binding Distance, StringFormat='{0} km'}"
+                                               TextColor="{StaticResource TextSecondary}"
+                                               FontSize="13"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+
+                                <!-- Book Button -->
+                                <Button Grid.Column="2"
+                                        Text="Book"
+                                        Style="{StaticResource BookButtonStyle}"
+                                        VerticalOptions="Center"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, Path=NavigateToCourtDetailCommand}"
+                                        CommandParameter="{Binding .}"/>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Bottom padding for tab bar -->
+            <BoxView HeightRequest="80" Color="Transparent"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

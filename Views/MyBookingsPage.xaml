@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BadmintonApp.Views.MyBookingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:BadmintonApp.ViewModels"
+    xmlns:models="clr-namespace:BadmintonApp.Models"
+    x:DataType="vm:MyBookingsViewModel"
+    Shell.NavBarIsVisible="False">
+
+    <VerticalStackLayout Spacing="0">
+
+        <!-- Header -->
+        <Label Text="MY BOOKINGS"
+               Style="{StaticResource SectionTitleStyle}"
+               TextColor="{StaticResource PrimaryColor}"
+               Padding="20,52,20,20"/>
+
+        <!-- Tab Switcher -->
+        <Grid Padding="20,0,20,20" ColumnDefinitions="*,*,*" ColumnSpacing="8">
+            <Frame Grid.Column="0" CornerRadius="20" Padding="0" HeightRequest="36"
+                   BackgroundColor="{StaticResource PrimaryColor}" BorderColor="Transparent">
+                <Label Text="Upcoming" TextColor="{StaticResource TextOnPrimary}"
+                       FontSize="13" FontAttributes="Bold"
+                       HorizontalOptions="Center" VerticalOptions="Center"/>
+            </Frame>
+            <Frame Grid.Column="1" CornerRadius="20" Padding="0" HeightRequest="36"
+                   BackgroundColor="{StaticResource SurfaceColor}"
+                   BorderColor="{StaticResource DividerColor}">
+                <Label Text="Completed" TextColor="{StaticResource TextSecondary}"
+                       FontSize="13" HorizontalOptions="Center" VerticalOptions="Center"/>
+            </Frame>
+            <Frame Grid.Column="2" CornerRadius="20" Padding="0" HeightRequest="36"
+                   BackgroundColor="{StaticResource SurfaceColor}"
+                   BorderColor="{StaticResource DividerColor}">
+                <Label Text="Cancelled" TextColor="{StaticResource TextSecondary}"
+                       FontSize="13" HorizontalOptions="Center" VerticalOptions="Center"/>
+            </Frame>
+        </Grid>
+
+        <!-- Booking Cards -->
+        <ScrollView>
+            <CollectionView ItemsSource="{Binding UpcomingBookings}" Margin="20,0">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:BookingItem">
+                        <Frame Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                            <VerticalStackLayout Spacing="0">
+                                <!-- Image -->
+                                <Grid HeightRequest="90">
+                                    <BoxView BackgroundColor="#071A07" CornerRadius="16"/>
+                                    <Label Text="🏸" FontSize="32" Opacity="0.3"
+                                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                                    <!-- Status badge -->
+                                    <Frame BackgroundColor="#33C8FF00"
+                                           BorderColor="{Binding Status, Converter={StaticResource StatusToColor}}"
+                                           CornerRadius="8" Padding="8,4"
+                                           HorizontalOptions="End" VerticalOptions="Start"
+                                           Margin="8">
+                                        <Label Text="{Binding Status, Converter={StaticResource StatusToString}}"
+                                               TextColor="{Binding Status, Converter={StaticResource StatusToColor}}"
+                                               FontSize="10" FontAttributes="Bold"/>
+                                    </Frame>
+                                </Grid>
+
+                                <!-- Info -->
+                                <Grid Padding="14,12" ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="5">
+                                        <Label Text="{Binding CourtName}"
+                                               TextColor="White" FontSize="15" FontAttributes="Bold"/>
+                                        <HorizontalStackLayout Spacing="6">
+                                            <Label Text="📅" FontSize="12"
+                                                   TextColor="{StaticResource PrimaryColor}"/>
+                                            <Label Text="{Binding DateDisplay}"
+                                                   TextColor="{StaticResource TextSecondary}" FontSize="12"/>
+                                        </HorizontalStackLayout>
+                                        <HorizontalStackLayout Spacing="6">
+                                            <Label Text="🕐" FontSize="12"
+                                                   TextColor="{StaticResource PrimaryColor}"/>
+                                            <Label Text="{Binding TimeDisplay}"
+                                                   TextColor="{StaticResource TextSecondary}" FontSize="12"/>
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="8">
+                                        <Label Text="{Binding PriceDisplay}"
+                                               TextColor="{StaticResource PrimaryColor}"
+                                               FontSize="18" FontAttributes="Bold"
+                                               HorizontalOptions="End"/>
+                                        <Button Text="Cancel"
+                                                HeightRequest="32" WidthRequest="80"
+                                                FontSize="12" CornerRadius="8"
+                                                BackgroundColor="{StaticResource SurfaceElevated}"
+                                                TextColor="{StaticResource LiveRed}"
+                                                BorderColor="{StaticResource LiveRed}"
+                                                BorderWidth="1"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MyBookingsViewModel}}, Path=CancelBookingCommand}"
+                                                CommandParameter="{Binding .}"/>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </ScrollView>
+
+    </VerticalStackLayout>
+</ContentPage>

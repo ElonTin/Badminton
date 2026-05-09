@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ========== SMASH PRO DESIGN SYSTEM ========== -->
+
+    <!-- Background -->
+    <Color x:Key="AppBackground">#0D0D0D</Color>
+    <Color x:Key="SurfaceColor">#1A1A1A</Color>
+    <Color x:Key="SurfaceElevated">#222222</Color>
+    <Color x:Key="CardBackground">#181818</Color>
+    <Color x:Key="DividerColor">#2A2A2A</Color>
+
+    <!-- Brand -->
+    <Color x:Key="PrimaryColor">#C8FF00</Color>
+    <Color x:Key="PrimaryDark">#A0CC00</Color>
+    <Color x:Key="PrimaryLight">#D8FF44</Color>
+
+    <!-- Accent -->
+    <Color x:Key="LiveRed">#FF3B30</Color>
+    <Color x:Key="SuccessGreen">#34C759</Color>
+    <Color x:Key="WarningOrange">#FF9500</Color>
+
+    <!-- Text -->
+    <Color x:Key="TextPrimary">#FFFFFF</Color>
+    <Color x:Key="TextSecondary">#888888</Color>
+    <Color x:Key="TextMuted">#555555</Color>
+    <Color x:Key="TextOnPrimary">#0D0D0D</Color>
+
+    <!-- Slot States -->
+    <Color x:Key="SlotAvailable">#1A1A1A</Color>
+    <Color x:Key="SlotUnavailable">#111111</Color>
+    <Color x:Key="SlotSelected">#C8FF00</Color>
+    <Color x:Key="SlotBorder">#2A2A2A</Color>
+    <Color x:Key="SlotBorderSelected">#C8FF00</Color>
+
+    <!-- Tab Bar -->
+    <Color x:Key="TabBarBackground">#111111</Color>
+    <Color x:Key="TabBarActive">#C8FF00</Color>
+    <Color x:Key="TabBarInactive">#555555</Color>
+
+    <!-- Transparent Overlays -->
+    <Color x:Key="OverlayDark">#CC000000</Color>
+    <Color x:Key="OverlayMedium">#99000000</Color>
+    <Color x:Key="OverlayLight">#55000000</Color>
+
+</ResourceDictionary>

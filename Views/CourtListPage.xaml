@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BadmintonApp.Views.CourtListPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:BadmintonApp.ViewModels"
+    xmlns:models="clr-namespace:BadmintonApp.Models"
+    x:DataType="vm:CourtListViewModel"
+    Shell.NavBarIsVisible="False">
+
+    <VerticalStackLayout Spacing="0">
+
+        <!-- Header -->
+        <Grid Padding="20,52,20,16" ColumnDefinitions="Auto,*">
+            <Frame Grid.Column="0"
+                   WidthRequest="40" HeightRequest="40"
+                   CornerRadius="20" Padding="0"
+                   BackgroundColor="{StaticResource PrimaryColor}"
+                   BorderColor="Transparent">
+                <Label Text="←" FontSize="18" FontAttributes="Bold"
+                       TextColor="{StaticResource TextOnPrimary}"
+                       HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBackCommand}"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </Frame>
+            <Label Grid.Column="1"
+                   Text="ALL COURTS"
+                   Style="{StaticResource SectionTitleStyle}"
+                   TextColor="{StaticResource PrimaryColor}"
+                   HorizontalOptions="Center" VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Search -->
+        <Grid Padding="20,0,20,16" ColumnDefinitions="*">
+            <Frame BackgroundColor="{StaticResource SurfaceColor}"
+                   BorderColor="{StaticResource DividerColor}"
+                   CornerRadius="14" Padding="14,0" HeightRequest="48">
+                <Grid ColumnDefinitions="Auto,*">
+                    <Label Grid.Column="0" Text="🔍" FontSize="16"
+                           VerticalOptions="Center" Margin="0,0,8,0"
+                           TextColor="{StaticResource TextMuted}"/>
+                    <Entry Grid.Column="1"
+                           Style="{StaticResource DarkEntryStyle}"
+                           Placeholder="Search courts..."
+                           Text="{Binding SearchQuery}"
+                           ReturnCommand="{Binding SearchCourtsCommand}"
+                           ReturnType="Search"/>
+                </Grid>
+            </Frame>
+        </Grid>
+
+        <!-- List -->
+        <CollectionView ItemsSource="{Binding Courts}" Margin="20,0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Court">
+                    <Frame Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CourtListViewModel}}, Path=NavigateToDetailCommand}"
+                                CommandParameter="{Binding .}"/>
+                        </Frame.GestureRecognizers>
+                        <Grid ColumnDefinitions="90,*" ColumnSpacing="12" Padding="12">
+                            <Frame Grid.Column="0"
+                                   WidthRequest="90" HeightRequest="90"
+                                   CornerRadius="12" Padding="0"
+                                   BorderColor="Transparent"
+                                   BackgroundColor="#0A1A0A">
+                                <Label Text="🏸" FontSize="30"
+                                       HorizontalOptions="Center" VerticalOptions="Center"
+                                       Opacity="0.5"/>
+                            </Frame>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="5">
+                                <Label Text="{Binding Name}"
+                                       TextColor="White" FontSize="16" FontAttributes="Bold"/>
+                                <Label Text="{Binding Location}"
+                                       TextColor="{StaticResource TextSecondary}" FontSize="13"/>
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="★" TextColor="{StaticResource PrimaryColor}" FontSize="13"/>
+                                    <Label Text="{Binding Rating}"
+                                           TextColor="{StaticResource TextSecondary}" FontSize="13"/>
+                                    <Label Text="•" TextColor="{StaticResource TextMuted}" FontSize="13"/>
+                                    <Label Text="{Binding Distance, StringFormat='{0} km'}"
+                                           TextColor="{StaticResource TextSecondary}" FontSize="13"/>
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding PricePerHour, StringFormat='${0}/hr'}"
+                                       TextColor="{StaticResource PrimaryColor}"
+                                       FontSize="15" FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
